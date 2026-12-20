@@ -3,6 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # 08:05 no horario de Recife (UTC-3).
+    - cron: '5 11 22,25,28,31 12 *'
+    # Reexecucao de seguranca, caso o disparo inicial seja atrasado ou perdido.
+    - cron: '20 11 22,25,28,31 12 *'
 permissions:
   contents: read
   pages: write
@@ -21,6 +26,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Extrair as páginas do blog
         run: unzip -q blog.zip -d _site
+      - name: Aplicar calendário de publicação
+        run: node .github/scripts/publication-schedule.mjs _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
