@@ -10,6 +10,7 @@ const schedule = new Map([
   [61, '2026-12-25T08:05:00-03:00'],
   [62, '2026-12-28T08:05:00-03:00'],
   [63, '2026-12-31T08:05:00-03:00'],
+  [64, '2027-01-03T08:05:00-03:00'],
 ]);
 
 const pending = new Set([...schedule].filter(([, date]) => now < new Date(date)).map(([num]) => num));
