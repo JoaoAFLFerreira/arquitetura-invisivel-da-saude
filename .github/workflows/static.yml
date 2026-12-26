@@ -6,10 +6,10 @@ on:
   schedule:
     # 08:05 no horario de Recife (UTC-3).
     - cron: '5 11 22,25,28,31 12 *'
-    - cron: '5 11 3,6,9,12 1 *'
+    - cron: '5 11 3,6,9,12,15 1 *'
     # Reexecucao de seguranca, caso o disparo inicial seja atrasado ou perdido.
     - cron: '20 11 22,25,28,31 12 *'
-    - cron: '20 11 3,6,9,12 1 *'
+    - cron: '20 11 3,6,9,12,15 1 *'
 permissions:
   contents: read
   pages: write
